@@ -79,7 +79,7 @@ function LineUpCamera({ report, onCapture }) {
         </button>
       ) : (
         <div className="grid2">
-          <button className="btn primary" onClick={capture}>Capture after photo</button>
+          <button className="btn secondary" onClick={capture}>Capture after photo</button>
           <button className="btn ghost" onClick={stop}>Stop camera</button>
         </div>
       )}
@@ -111,6 +111,8 @@ export default function Find({ id }) {
         <span className="muted small"><TypeLabel t={report.type} /> · {report.size}</span>
       </div>
 
+      <div className="cols">
+      <div>
       <section className="card find-card">
         <div className="find-main">
           <Arrow rotate={rotate} />
@@ -131,7 +133,7 @@ export default function Find({ id }) {
         </div>
         {hStatus === 'idle' && <button className="btn ghost block mt-s" onClick={startCompass}>Enable live compass</button>}
         {hStatus === 'waiting' && <p className="muted small mt-s">Waiting for compass…</p>}
-        {(hStatus === 'unavailable' || hStatus === 'denied') && <p className="muted small mt-s">Compass not available — use the bearing in degrees.</p>}
+        {(hStatus === 'unavailable' || hStatus === 'denied') && <p className="muted small mt-s">No compass reading on this device. Use the bearing in degrees.</p>}
         {hStatus === 'live' && <p className="muted small mt-s">Phone heading {Math.round(heading)}° {compassDir(heading)}</p>}
         <PickerMap value={{ lat: report.lat, lng: report.lng }} extra={pos} readOnly height={200} />
       </section>
@@ -152,6 +154,8 @@ export default function Find({ id }) {
         )}
       </section>
 
+      </div>
+      <div>
       {report.status !== 'cleared' ? (
         <>
           <LineUpCamera report={report} onCapture={setAfterPhoto} />
@@ -160,6 +164,8 @@ export default function Find({ id }) {
       ) : (
         <p className="ok">This report is already cleared. <a href={`#/report/${report.id}`}>See before/after</a></p>
       )}
+      </div>
+      </div>
     </div>
   );
 }

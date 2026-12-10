@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { downscaleFile, patch, go } from '../lib.js';
 
 /** Close-out form: after photo + items + kg, marks the report cleared. */
@@ -8,6 +8,7 @@ export default function CloseOut({ report, afterPhoto, setAfterPhoto }) {
   const [note, setNote] = useState('');
   const [err, setErr] = useState('');
   const [saving, setSaving] = useState(false);
+  useEffect(() => { setErr(''); }, [afterPhoto, items]);
 
   const pick = async (e) => {
     const f = e.target.files?.[0];
@@ -55,7 +56,7 @@ export default function CloseOut({ report, afterPhoto, setAfterPhoto }) {
         <span>Note (optional)</span>
         <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="e.g. net cut free from roots" />
       </label>
-      {err && <p className="error small">{err}</p>}
+      {err && <p className="error small" role="alert">{err}</p>}
       <button className="btn primary block lg" disabled={saving} onClick={save}>{saving ? 'Saving…' : 'Mark as cleared'}</button>
     </section>
   );

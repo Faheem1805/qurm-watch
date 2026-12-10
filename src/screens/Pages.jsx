@@ -24,6 +24,7 @@ export function Home() {
   const open = reports?.filter((r) => r.status !== 'cleared').length ?? 0;
   return (
     <div className="screen">
+      <div className="home-top">
       <section className="hero">
         <h1>Report it. Find it again. Prove it is gone.</h1>
         <p>Litter and abandoned fishing gear get caught in the mangrove roots of Al Mirfa lagoon. Qurm Watch helps crews find the exact item that was reported and prove it was removed.</p>
@@ -34,8 +35,9 @@ export function Home() {
         <a className="action" href="#/dashboard"><b>Dashboard</b><span>Assign crews, export</span></a>
         <a className="action" href="#/about"><b>About</b><span>How it works</span></a>
       </div>
+      </div>
       <HowItWorks />
-      <p className="muted small center">Prototype: data is stored on this device only.</p>
+      <p className="muted small">Prototype: data is stored on this device only.</p>
     </div>
   );
 }
@@ -61,6 +63,8 @@ export function About() {
         <h2>The problem</h2>
         <p>“Qurm” is the Arabic name for the grey mangrove. In Al Mirfa lagoon, plastic and abandoned fishing gear (nets, gargoor traps, line) get caught in the roots. Fishing gear is the most dangerous: it entangles turtles and dugongs. Sightings are easy to photograph but hard to act on: a photo and a pin are often not enough for a crew to find the same item later among similar-looking roots, and there is rarely proof that it was removed.</p>
       </section>
+      <div className="about-cols">
+      <div>
       <HowItWorks />
       <section className="card">
         <h2>What already exists</h2>
@@ -70,6 +74,8 @@ export function About() {
         </ul>
         <p><b>How Qurm Watch differs:</b> we focus on the step after the report — helping a crew <em>find the exact item again</em> (distance, bearing, compass heading and a photo overlay to match the viewpoint) and <em>prove removal</em> with a before/after photo pair from the same spot. Fishing gear is prioritised automatically.</p>
       </section>
+      </div>
+      <div>
       <section className="card">
         <h2>Prototype status</h2>
         <ul className="plain">
@@ -83,6 +89,8 @@ export function About() {
         <p>Team CyberSound — Tatweer Hackathon Edition 2 (Environment track, Al Dhafra).</p>
         <p className="muted small">Map data © OpenStreetMap contributors.</p>
       </section>
+      </div>
+      </div>
     </div>
   );
 }

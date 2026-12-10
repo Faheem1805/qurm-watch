@@ -25,7 +25,7 @@ export function Arrow({ rotate = 0, size = 160 }) {
   return (
     <svg className="arrow" width={size} height={size} viewBox="0 0 100 100" aria-hidden="true">
       <circle cx="50" cy="50" r="47" className="dial" />
-      <g style={{ transform: `rotate(${rotate}deg)`, transformOrigin: '50px 50px', transition: 'transform 0.25s ease-out' }}>
+      <g className="rot" style={{ transform: `rotate(${rotate}deg)`, transformOrigin: '50px 50px' }}>
         <path d="M50 10 L66 58 L50 50 L34 58 Z" className="needle" />
         <path d="M50 90 L60 62 L50 66 L40 62 Z" className="tail" />
       </g>

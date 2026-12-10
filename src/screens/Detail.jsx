@@ -35,6 +35,8 @@ export default function Detail({ id }) {
       </div>
       {r.demo && <p className="note small mt-s">This is a DEMO report with generated placeholder images. It is not a real sighting.</p>}
 
+      <div className="cols">
+      <div>
       {r.status === 'cleared' && r.after ? (
         <section className="card">
           <h2>Proof of removal</h2>
@@ -52,7 +54,7 @@ export default function Detail({ id }) {
           </dl>
         </section>
       ) : (
-        <a className="btn primary block lg" href={`#/find/${r.id}`}>Find it &amp; close out</a>
+        <a className="btn primary block lg mt" href={`#/find/${r.id}`}>Find it &amp; close out</a>
       )}
 
       <section className="card">
@@ -62,6 +64,8 @@ export default function Detail({ id }) {
         {r.landmark && (<><h3 className="mt">Landmark view</h3><img className="preview" src={r.landmark} alt="Landmark" /></>)}
       </section>
 
+      </div>
+      <div>
       <section className="card">
         <h2>Details</h2>
         <dl className="facts">
@@ -76,6 +80,8 @@ export default function Detail({ id }) {
         </dl>
         <PickerMap value={{ lat: r.lat, lng: r.lng }} readOnly height={200} />
       </section>
+      </div>
+      </div>
     </div>
   );
 }

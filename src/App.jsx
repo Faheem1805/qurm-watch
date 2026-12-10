@@ -52,13 +52,18 @@ export default function App() {
             <small>Report it, find it again, prove it is gone.</small>
           </span>
         </a>
+        <nav className="topnav" aria-label="Main">
+          {NAV.map((n) => (
+            <a key={n.key} href={n.href} className={active === n.key ? 'on' : ''} aria-current={active === n.key ? 'page' : undefined}>{n.label}</a>
+          ))}
+        </nav>
         <ThemeToggle />
         </div>
       </header>
       <main key={path}>{el}</main>
-      <nav className="tabs">
+      <nav className="tabs" aria-label="Main (bottom)">
         {NAV.map((n) => (
-          <a key={n.key} href={n.href} className={active === n.key ? 'on' : ''}>
+          <a key={n.key} href={n.href} className={active === n.key ? 'on' : ''} aria-current={active === n.key ? 'page' : undefined}>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={n.icon} /></svg>
             <span>{n.label}</span>
           </a>

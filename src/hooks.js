@@ -108,3 +108,18 @@ export function useWatchPosition(active = true) {
   }, [active]);
   return { pos, error };
 }
+
+/** True while the media query matches (used to mount wide-screen-only parts such as the dashboard map). */
+export function useMedia(query) {
+  const get = () => typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia(query).matches;
+  const [match, setMatch] = useState(get);
+  useEffect(() => {
+    if (!window.matchMedia) return undefined;
+    const mq = window.matchMedia(query);
+    const on = () => setMatch(mq.matches);
+    on();
+    mq.addEventListener?.('change', on);
+    return () => mq.removeEventListener?.('change', on);
+  }, [query]);
+  return match;
+}

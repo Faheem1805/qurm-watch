@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { useReports } from '../hooks.js';
+import { useMedia, useReports } from '../hooks.js';
+import { ReportsMap } from '../components/LeafletMap.jsx';
 import { DemoBadge, PriorityBadge, StatusBadge, TypeLabel } from '../components/Bits.jsx';
 import { STATUSES, patch, toCSV, download, timeAgo, clearAll } from '../lib.js';
 import { seedDemo } from '../demo.js';
@@ -44,6 +45,7 @@ export default function Dashboard() {
   const reports = useReports();
   const [filter, setFilter] = useState('all');
   const [busy, setBusy] = useState(false);
+  const wide = useMedia('(min-width: 1100px)');
   if (!reports) return <div className="screen"><p className="muted">Loading…</p></div>;
 
   const counts = STATUSES.reduce((a, s) => ({ ...a, [s]: reports.filter((r) => r.status === s).length }), {});
@@ -63,6 +65,8 @@ export default function Dashboard() {
   return (
     <div className="screen">
       <h1 className="title">Caretaker dashboard</h1>
+      <div className="dash">
+      <div>
       <div className="stats">
         <button className={`stat st-open ${filter === 'open' ? 'sel' : ''}`} onClick={() => setFilter('open')}><b>{counts.open}</b><span>Open</span></button>
         <button className={`stat st-assigned ${filter === 'assigned' ? 'sel' : ''}`} onClick={() => setFilter('assigned')}><b>{counts.assigned}</b><span>Assigned</span></button>
@@ -96,6 +100,13 @@ export default function Dashboard() {
         <button className="btn danger block mt-s" onClick={wipe} disabled={!reports.length}>Clear all data</button>
         <p className="muted small mt-s">Demo data adds 5 reports labelled DEMO with generated placeholder images. CSV export excludes images.</p>
       </section>
+      </div>
+      {wide && (
+        <aside className="dash-map" aria-label="Map of the reports shown">
+          <ReportsMap reports={list} />
+        </aside>
+      )}
+      </div>
     </div>
   );
 }

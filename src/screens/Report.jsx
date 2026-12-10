@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import PhotoMarker from '../components/PhotoMarker.jsx';
 import { PickerMap } from '../components/LeafletMap.jsx';
 import { PriorityBadge } from '../components/Bits.jsx';
@@ -49,6 +49,9 @@ export default function Report() {
 
   const p = priority(type, size);
 
+  // Drop a stale validation message once the missing photo or location has been added.
+  useEffect(() => { setError(''); }, [closeup, loc]);
+
   const getGPS = () => {
     if (!('geolocation' in navigator)) {
       setGpsState('GPS not available in this browser — tap the map to drop a pin.');
@@ -98,6 +101,8 @@ export default function Report() {
       <h1 className="title">Report debris</h1>
       <p className="lead">Four quick steps. Your report helps a crew find this exact spot later.</p>
 
+      <div className="cols report-cols">
+      <div>
       <section className="card">
         <h2><span className="step">1</span> Close-up photo</h2>
         <PhotoInput label="Close-up photo" value={closeup} onChange={(d) => { setCloseup(d); setBoxes([]); }}
@@ -119,6 +124,8 @@ export default function Report() {
         {landmark && <img className="preview mt-s" src={landmark} alt="Landmark view" />}
       </section>
 
+      </div>
+      <div>
       <section className="card">
         <h2><span className="step">3</span> Location &amp; direction</h2>
         <button type="button" className="btn secondary block" onClick={getGPS}>Use my GPS location</button>
@@ -139,7 +146,7 @@ export default function Report() {
           )}
           {hStatus === 'waiting' && <p className="muted small">Waiting for compass…</p>}
           {(hStatus === 'unavailable' || hStatus === 'denied') && (
-            <p className="muted small">Compass {hStatus === 'denied' ? 'permission denied' : 'not available on this device'}. The report will be saved without a heading.</p>
+            <p className="muted small">No compass reading ({hStatus === 'denied' ? 'no sensor, or permission blocked' : 'no sensor on this device'}). The report will be saved without a heading.</p>
           )}
           {hStatus === 'live' && (
             <>
@@ -184,9 +191,13 @@ export default function Report() {
         {TYPES[type].gear && <p className="muted small mt-s">Fishing gear is prioritised: nets, traps and line entangle turtles and dugongs.</p>}
       </section>
 
-      {error && <p className="error">{error}</p>}
+      <div className="report-submit">
+      {error && <p className="error" role="alert">{error}</p>}
       <button className="btn primary block lg" disabled={saving} onClick={submit}>{saving ? 'Saving…' : 'Submit report'}</button>
-      <p className="muted small center mt-s">Saved on this device only (prototype).</p>
+      <p className="muted small mt-s">Saved on this device only (prototype).</p>
+      </div>
+      </div>
+      </div>
     </div>
   );
 }
