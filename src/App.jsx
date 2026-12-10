@@ -4,6 +4,7 @@ import Find from './screens/Find.jsx';
 import Detail from './screens/Detail.jsx';
 import Dashboard from './screens/Dashboard.jsx';
 import { MapScreen, Home, About } from './screens/Pages.jsx';
+import ThemeToggle from './components/ThemeToggle.jsx';
 
 function useHash() {
   const [hash, setHash] = useState(window.location.hash);
@@ -43,6 +44,7 @@ export default function App() {
   return (
     <div className={`app ${key === 'map' ? 'full' : ''}`}>
       <header className="top">
+        <div className="top-inner">
         <a href="#/" className="brand">
           <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#f6c453" /><path d="M32 12 L42 40 L32 34 L22 40 Z" fill="#0f5c5a" /><path d="M14 50c6-4 12-4 18 0s12 4 18 0" stroke="#0f5c5a" strokeWidth="4" fill="none" strokeLinecap="round" /></svg>
           <span>
@@ -50,6 +52,8 @@ export default function App() {
             <small>Report it, find it again, prove it is gone.</small>
           </span>
         </a>
+        <ThemeToggle />
+        </div>
       </header>
       <main key={path}>{el}</main>
       <nav className="tabs">

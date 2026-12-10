@@ -1,5 +1,7 @@
 # Qurm Watch
 
+**Live prototype:** https://qurm-watch.vercel.app (tap "Load demo data" to try it with clearly labelled demo content) · **Check-in 2 plan:** [docs/check-in-2-plan.md](docs/check-in-2-plan.md)
+
 **Report it, find it again, prove it is gone.** A mobile web app that helps clean-up crews find the exact piece of litter or abandoned fishing gear that someone reported in the Al Mirfa mangroves, and prove it was removed with a before/after photo pair taken from the same viewpoint.
 
 Tatweer Hackathon Edition 2 · Environment track · Al Dhafra, Abu Dhabi · Team CyberSound
