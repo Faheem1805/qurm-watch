@@ -95,15 +95,15 @@ const DAY = 86400000;
 export async function seedDemo() {
   const now = Date.now();
   const items = [
-    { type: 'net', size: 'large', lat: 24.1125, lng: 53.4285, status: 'open', ageH: 5, heading: 112,
+    { type: 'net', size: 'large', lat: 24.1141, lng: 53.4528, status: 'open', ageH: 5, heading: 112,
       note: 'DEMO: ghost net tangled in roots at the channel edge.' },
-    { type: 'trap', size: 'medium', lat: 24.0985, lng: 53.4615, status: 'assigned', ageH: 30, heading: 245, crew: 'DEMO crew A',
+    { type: 'trap', size: 'medium', lat: 24.1032, lng: 53.4476, status: 'assigned', ageH: 30, heading: 245, crew: 'DEMO crew A',
       note: 'DEMO: abandoned gargoor half-buried in mud.' },
-    { type: 'line', size: 'small', lat: 24.0870, lng: 53.4420, status: 'open', ageH: 52, heading: 10,
+    { type: 'line', size: 'small', lat: 24.0845, lng: 53.3903, status: 'open', ageH: 52, heading: 10,
       note: 'DEMO: monofilament line wrapped around pneumatophores.' },
-    { type: 'plastic', size: 'medium', lat: 24.1210, lng: 53.4555, status: 'cleared', ageH: 80, heading: 300, crew: 'DEMO crew B',
+    { type: 'plastic', size: 'medium', lat: 24.0823, lng: 53.4216, status: 'cleared', ageH: 80, heading: 300, crew: 'DEMO crew B',
       note: 'DEMO: plastic crates and bottles at the high-tide line.' },
-    { type: 'other', size: 'small', lat: 24.0940, lng: 53.4750, status: 'open', ageH: 3, heading: null,
+    { type: 'other', size: 'small', lat: 24.1063, lng: 53.4556, status: 'open', ageH: 3, heading: null,
       note: 'DEMO: rope fragment, unclear origin.' },
   ];
   const labels = { net: 'Fishing net', trap: 'Gargoor (trap)', line: 'Fishing line', plastic: 'Plastic', other: 'Other' };
